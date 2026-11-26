@@ -603,8 +603,8 @@ Each line points to its record.
   `localhost:1633`, Gnosis mainnet), started by opening Swarm Desktop.
   It owns the batch everything kept is on (below). The first laptop's
   node (`bd5da217…`), its `bee-start.sh` and `bee-stop.sh`, and the keys
-  kept on that laptop (the page feeds' among them) are
-  not here. Another node manager can hold the same port, so `curl
+  kept on that laptop are not here, except what Peter brought on
+  2026-11-26 ("State"). Another node manager can hold the same port, so `curl
   /health`, `/addresses` and `/stamps` before believing anything about a
   batch.
 - Every batch, its size, duration and contents: `../STAMPS.md` (keep it
@@ -662,19 +662,33 @@ Each line points to its record.
 
 - The batch ran out on 2026-11-24 and Peter met it on 2026-11-26 as a
   page that would not start. What was kept is on a batch of this node
-  since that day ("Bee integration status", `../STAMPS.md`). Still open
-  from it: the Fileverse demos' keep-list, which only the first laptop
-  has (Peter is to copy `fileverse.json`); swarmtyp's app and
-  swarmlite's demo database, which lost chunks and need publishing
-  again; and the page feeds' keys, without which no new page version
-  goes behind `ontodag.eth` (copy them, or make new feeds and repoint
-  the names: Peter's decision, since the first laptop was broken into).
-- Two defects of the page, found the same day and not yet fixed:
-  `demo/freedom/app.js` reads `packs.json` and `wheels/manifest.json`
-  without checking the status, so a gateway's 500 becomes a JSON
-  traceback; and the Vocabularies menu opens with every box disabled
-  until a store is started, saying why only in one grey line (Claude
-  recommends that ticking a box starts an empty store; not decided).
+  since that day ("Bee integration status", `../STAMPS.md`). That
+  evening Peter brought `fileverse.json`, swarmtyp's `.env.local` and
+  the old feed keys on a USB stick and decided (2026-11-26): the pages
+  get new feeds under new keys and the names are repointed; swarmlite's
+  demo is republished.
+- Both pages have new feeds, made 2026-11-26 with keys in
+  `~/.ontodag/page-feeds/` on this laptop only (not yet backed up),
+  each at update 0 showing the version the old feed shows (ontodag
+  owner `0xc75d6a61…`, manifest `d19d694a…`; loopmarket owner
+  `0x2dff5910…`, manifest `9e08b2b5…`; `../DOMAINS.md` has them whole
+  with the contenthashes). `ontodag.eth`, `ontodag.gwei`,
+  `loopmarket.eth` and `loopmarket.gwei` still point at the old feeds,
+  whose keys the first laptop held: repointing them is Peter's, from
+  the wallet that owns the names. The old feeds stay on the keep-list
+  until then.
+- Still open from the expiry: both Fileverse demo apps lost their large
+  scripts (`../STAMPS.md` names the files), and swarmtyp's app lost
+  seven files. The first laptop's build folders would put them back at
+  the same addresses; a fresh build needs `npm` installs on this
+  laptop, which is Peter's word.
+- Two defects of the page, found 2026-11-26: `demo/freedom/app.js`
+  reads `packs.json` and `wheels/manifest.json` without checking the
+  status, so a gateway's 500 becomes a JSON traceback (not fixed); and
+  the Vocabularies menu opens with every box disabled until a store is
+  started, saying why only in one grey line. Peter decided that ticking
+  a box does not start an empty store (2026-11-26), so the boxes stay
+  as they are.
 - Made 2026-11-17 at Peter's asking: the explainer film
   (`demo/explainer/`), 5 minutes 26 seconds, narrated in British English
   by Kokoro's `bf_emma` (Peter chose the engine and a woman's voice). The
@@ -783,12 +797,11 @@ retract`). Unchanged: swarmfs 0.14.0. The packs whose Swarm roots
   that needs its nightly of 2026-11-12 (or the release after 0.8.8),
   which is younger than the two weeks third-party releases wait on this
   laptop, and a Freedom node with postage. The feed updates are Peter's
-  word, and need the feeds' keys, which this laptop has not.
+  word, on the new feeds (above).
 - loopmarket 0.18.1 has been on its main since 2026-10-29 without a tag:
   PyPI serves 0.18.0, whose open floor takes ontodag 0.35 and with it
   core v14, the split its changelog describes. Releasing it is Peter's
-  word; its market page still has to be rebuilt for core v14, which
-  needs the feed keys too.
+  word; its market page still has to be rebuilt for core v14.
 - Core v15 is begun and not built: `goose`, `turkey` and `guinea-fowl`
   move from `poultry` to `bird`, as `duck` did in v14 (Peter left it to
   Claude on 2026-11-12), and `mule` gains `mammal` beside `livestock`

@@ -3580,3 +3580,26 @@ repositories. A batch of this node, `dfb5a36d…`, depth 20, about 21 days,
 **Left for Peter.** `fileverse.json` from the first laptop; the feeds'
 keys or new feeds; whether swarmtyp's app and swarmlite's demo are
 published again; the two page defects in "State".
+
+The same evening Peter brought a USB stick from the first laptop and
+his decisions. On the stick: `fileverse.json` (references and feeds
+only, read before use), swarmtyp's `.env.local`, a throwaway payer key
+of dappdata, the two page feed keys, a copy of swarm-keep's source and
+some papers of his own. Every key was checked by the address it gives,
+never shown. The source was not copied: it is a program, GitHub has the
+same commit, and the stick gave a read error inside it. The page keys
+were copied and then removed again, because Peter's answer arrived
+while the copy ran: new keys, and the names repointed. So
+`page_feed.py` made two new feeds, each at update 0 on the version the
+old feed shows, and both serve the same files as those versions through
+the public gateway. (The gateway now answers a plain request for an
+HTML page with an approval page of its own, status 200: a page check
+has to fetch a script or a JSON file, not the index.)
+
+The Fileverse demos came too late for their apps: the feeds, the
+samples and most of each app moved to the new batch, but nine files of
+the dDoc app and ten of the dSheets app, the large scripts, no longer
+come back from anywhere. swarmlite's demo was built again and
+published at a new root, since SQLite 3.53.1 writes a database that
+differs from October's in its bytes. Peter also decided that a ticked
+Vocabularies box does not start an empty store.
