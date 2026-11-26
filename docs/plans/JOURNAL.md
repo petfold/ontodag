@@ -3535,3 +3535,48 @@ ran for the tag).
 
 **Left for Peter.** A link from README.md, and showing the film anywhere
 else. The batch reminder was raised again and is unanswered.
+
+## 2026-11-26: the batch ran out, and what was kept moved to a batch of this node
+
+**How it was found.** Peter opened `ontodag.eth.limo` and got "Could not
+start" with a JSON traceback. The gateway had answered one fetch of
+`packs.json` with a plain-text 500 (one in six when tried again), and the
+page parses whatever comes back. Behind it: `b57c159c…` had run out on
+2026-11-24, two days earlier, and was gone from the chain, so nothing
+could be topped up. Nothing on this laptop had been watching: the
+reminder was a paragraph in CLAUDE.md, and swarm-keep, its keep-lists and
+its scheduled check had stayed on the first laptop.
+
+**What was done**, on Peter's word ("Buy the batch, yes to timer and auto
+top-up"). Go 1.26.9 under `~/sdk`, swarm-keep built, five of its six
+keep-lists rebuilt from `../STAMPS.md`, `../DOMAINS.md` and the
+repositories. A batch of this node, `dfb5a36d…`, depth 20, about 21 days,
+7.90 xBZZ. A daily timer that tops it up and checks
+(`../swarm-keep/tools/auto-topup.py`).
+
+**What it taught.**
+
+- Two days after an expiry the network had already dropped chunks of
+  nearly every tree, and one blob of a cone summary was gone from the
+  public gateway too. Bee's `PUT /stewardship` then fails for the whole
+  tree with "re-upload failed" (the reason, a chunk not found, shows only
+  at debug level), so swarm-keep's `rotate` moved feed chunks and nothing
+  else.
+- What can be rebuilt from source should be: the 26 packs and 11 cone
+  summaries were built again into the node (ontodag 0.35 for core v14, a
+  throwaway 0.34.0 for core v13), every root equal to its pin, in eight
+  minutes.
+- What cannot was put back file by file: read whole through the node,
+  which recovers erasure-coded content through its parities, uploaded
+  again at its own level, the address compared. Both pages, Pyodide, the
+  loopmarket books and swarmtyp's fonts and packages came back whole
+  (nine files only after fetching them again from their sources).
+  swarmtyp's app and swarmlite's `demo.db` did not.
+- A burst of uploads stalls Swarm Desktop's node: its cheque payments
+  time out at the chain endpoint it is configured with.
+- A swarm-keep list must name only Swarm references: 13 of the "fonts"
+  first listed were other hashes from swarmtyp's index.
+
+**Left for Peter.** `fileverse.json` from the first laptop; the feeds'
+keys or new feeds; whether swarmtyp's app and swarmlite's demo are
+published again; the two page defects in "State".

@@ -601,21 +601,25 @@ Each line points to its record.
 - The node: since the move to this laptop in November 2026, the light
   node that Swarm Desktop runs here (overlay `74f7e74f…`, Bee 2.8.3,
   `localhost:1633`, Gnosis mainnet), started by opening Swarm Desktop.
-  **It owns no batch** (checked 2026-11-12), so nothing can be uploaded
-  until one is bought. The first laptop's node (`bd5da217…`), its
-  `bee-start.sh` and `bee-stop.sh`, and the keys kept on that laptop are
+  It owns the batch everything kept is on (below). The first laptop's
+  node (`bd5da217…`), its `bee-start.sh` and `bee-stop.sh`, and the keys
+  kept on that laptop (the page feeds' among them) are
   not here. Another node manager can hold the same port, so `curl
   /health`, `/addresses` and `/stamps` before believing anything about a
   batch.
 - Every batch, its size, duration and contents: `../STAMPS.md` (keep it
   current with each purchase and each upload worth keeping).
-- The batch: `b57c159c…`, depth 20, bought on the first laptop's node
-  on 2026-10-31, when swarm-keep moved onto it what is kept (the packs,
-  their cone summaries, both pages with their feeds, Pyodide). That
-  node's wallet owns it, so this node cannot stamp with it, though
-  anyone may top it up. TTL 12.4 days on 2026-11-12 (about 2026-11-24;
-  the date moves with the storage price). `c931c8a5…` expired on
-  2026-11-09. Buy, top up or dilute only on Peter's word. The amount per chunk is price ×
+- The batch: `dfb5a36d…`, depth 20, immutable, bought on this node on
+  2026-11-26 for about 21 days after `b57c159c…` ran out unwatched on
+  2026-11-24. swarm-keep is on this laptop with its keep-lists
+  (`~/.config/swarm-keep/`), and a daily systemd user timer tops the
+  batch up to 30 days when it has under 14 left (at most 15 xBZZ in 30
+  days) and then runs `swarm-keep check -notify` (Peter, 2026-11-26:
+  what is current must not expire, what is out of date or temporary is
+  not kept). On it: the 15 core v14 packs, the 11 core v13 packs and
+  their cone summaries (rebuilt from source, every root equal to its
+  pin), both pages' feeds with the version each shows, and Pyodide.
+  Buying a batch or diluting one is still only on Peter's word. The amount per chunk is price ×
   17,280 blocks a day × days, the cost that amount × 2^depth PLUR (1 xBZZ
   = 10^16 PLUR), and diluting one depth halves the time left.
 - Always pass a real `BEE_BATCH` (nothing auto-buys) and a throwaway
@@ -654,18 +658,23 @@ Each line points to its record.
   item passes. Every run since July, with what each taught, is in the
   journal.
 
-## State (2026-11-17)
+## State (2026-11-26)
 
-- **Reminder for Peter, due before 2026-11-24:** the batch `b57c159c…`
-  runs out about then and takes with it the packs, their cone summaries,
-  both pages and the shared Pyodide. This laptop's node owns neither that
-  batch nor any other. Decide between topping it up from here (about
-  7.8 xBZZ for three more weeks) and moving what is kept to a batch of
-  this node, which also needs the keep-lists, swarm-keep and feeds under
-  keys held here (`../STAMPS.md`, "Since the move"). Asked on 2026-11-12,
-  Peter chose to do nothing for now; raised again on 2026-11-17, not yet
-  answered. Raise it at the start of any session until he decides or the
-  batch runs out.
+- The batch ran out on 2026-11-24 and Peter met it on 2026-11-26 as a
+  page that would not start. What was kept is on a batch of this node
+  since that day ("Bee integration status", `../STAMPS.md`). Still open
+  from it: the Fileverse demos' keep-list, which only the first laptop
+  has (Peter is to copy `fileverse.json`); swarmtyp's app and
+  swarmlite's demo database, which lost chunks and need publishing
+  again; and the page feeds' keys, without which no new page version
+  goes behind `ontodag.eth` (copy them, or make new feeds and repoint
+  the names: Peter's decision, since the first laptop was broken into).
+- Two defects of the page, found the same day and not yet fixed:
+  `demo/freedom/app.js` reads `packs.json` and `wheels/manifest.json`
+  without checking the status, so a gateway's 500 becomes a JSON
+  traceback; and the Vocabularies menu opens with every box disabled
+  until a store is started, saying why only in one grey line (Claude
+  recommends that ticking a box starts an empty store; not decided).
 - Made 2026-11-17 at Peter's asking: the explainer film
   (`demo/explainer/`), 5 minutes 26 seconds, narrated in British English
   by Kokoro's `bf_emma` (Peter chose the engine and a woman's voice). The
@@ -774,13 +783,12 @@ retract`). Unchanged: swarmfs 0.14.0. The packs whose Swarm roots
   that needs its nightly of 2026-11-12 (or the release after 0.8.8),
   which is younger than the two weeks third-party releases wait on this
   laptop, and a Freedom node with postage. The feed updates are Peter's
-  word, and need a batch and the feeds' keys, which this laptop has
-  not.
+  word, and need the feeds' keys, which this laptop has not.
 - loopmarket 0.18.1 has been on its main since 2026-10-29 without a tag:
   PyPI serves 0.18.0, whose open floor takes ontodag 0.35 and with it
   core v14, the split its changelog describes. Releasing it is Peter's
   word; its market page still has to be rebuilt for core v14, which
-  needs the batch and the feed keys too.
+  needs the feed keys too.
 - Core v15 is begun and not built: `goose`, `turkey` and `guinea-fowl`
   move from `poultry` to `bird`, as `duck` did in v14 (Peter left it to
   Claude on 2026-11-12), and `mule` gains `mammal` beside `livestock`
