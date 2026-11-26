@@ -677,11 +677,16 @@ Each line points to its record.
   whose keys the first laptop held: repointing them is Peter's, from
   the wallet that owns the names. The old feeds stay on the keep-list
   until then.
-- Still open from the expiry: both Fileverse demo apps lost their large
-  scripts (`../STAMPS.md` names the files), and swarmtyp's app lost
-  seven files. The first laptop's build folders would put them back at
-  the same addresses; a fresh build needs `npm` installs on this
-  laptop, which is Peter's word.
+- Restored the same evening from the first laptop's build folders,
+  each file accepted only at its recorded Swarm address: both Fileverse
+  demo apps (19 files) and the swarmtyp version its feed shows (4
+  files). Lost for good: two older dDoc sample versions (its latest
+  is readable) and every dSheets sample version after 0, so the
+  dSheets demo link has no current sheet (`../STAMPS.md`; dropping the
+  sample or making a new one is Peter's word).
+  ontodag-core's `sources/` came too, but without the folders it links
+  to (wordnet, sumo, yago and six more), so core v15 still cannot be
+  built here.
 - Two defects of the page, found 2026-11-26: `demo/freedom/app.js`
   reads `packs.json` and `wheels/manifest.json` without checking the
   status, so a gateway's 500 becomes a JSON traceback (not fixed); and
@@ -807,8 +812,9 @@ retract`). Unchanged: swarmfs 0.14.0. The packs whose Swarm roots
   Claude on 2026-11-12), and `mule` gains `mammal` beside `livestock`
   (Peter, 2026-11-13); the rows are in ontodag-core's
   `align/rulings-v15.tsv`. It waits for a build, which needs
-  ontodag-core's `sources/`, not on this laptop, and for a release on
-  Peter's word.
+  the folders ontodag-core's `sources/` links to (wordnet, sumo and
+  the rest; only its own folders are on this laptop), and for a
+  release on Peter's word.
 - ontodag issue #13 (opening a store at a chosen residency) belongs on
   `Store`.
 - Watch coincurve on Python 3.14 (loopmarket's CLAUDE.md, "Upstream to

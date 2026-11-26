@@ -3603,3 +3603,17 @@ come back from anywhere. swarmlite's demo was built again and
 published at a new root, since SQLite 3.53.1 writes a database that
 differs from October's in its bytes. Peter also decided that a ticked
 Vocabularies box does not start an empty store.
+
+Later the same evening a second stick brought the first laptop's build
+folders, gathered there by one script that only collects (`collect.sh`,
+written here; it follows no links, so ontodag-core's `sources/` came
+without the folders it links to). Each file was uploaded at level 1 and
+kept only if it landed at its recorded address: 19 files of the two
+Fileverse apps and 4 of the swarmtyp version its feed shows, so the
+paragraph above is out of date for the apps. What no folder held is
+lost: dDoc sample versions 1 and 2, and every dSheets sample version
+after 0, feed updates included. `swarm-keep rotate` refuses a list
+with a lost version in it, so the Fileverse list's batch was written
+by hand (2026-11-27). Two things swarm-keep should learn from this:
+repair a tree file by file, and check a large tree in less than the
+nine minutes the node's stewardship call takes.
