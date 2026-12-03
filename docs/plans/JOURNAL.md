@@ -3641,3 +3641,15 @@ failing on the code before: the address under node, and the page itself
 in Chromium (it skips without playwright, which `../.venv` does not
 have; it was run from loopmarket's chain-test venv). The published
 pages are unchanged until their next feed update.
+
+The page's check stopped at the WordNet suggestion once Pyodide came
+from the pinned address, and passed on the code before. It was no fault
+of the runtime: a field that loses the focus hides its suggestions 150
+ms later, and it did so with the field in focus again. The check clicks
+Add, returns to the field and types; measured, the suggestions for
+"photo" were up 85 to 138 ms after the blur and hidden at 150, and with
+0.3 s between the two steps they stayed. The timer now leaves the box
+alone when the field has the focus. The page has no unit harness, so
+the test is `check.py`'s step: it failed twice before the change and
+passes after it, with every other step ("all answers match the native
+reader").

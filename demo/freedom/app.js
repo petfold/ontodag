@@ -382,7 +382,10 @@ function attachSuggest(input, { lastWord = false, offerNew = "new category", onP
     if (!completeOnly && onPick) onPick(r.name);
   };
   input.addEventListener("input", show);
-  input.addEventListener("blur", () => setTimeout(() => { box.hidden = true; }, 150));
+  // Hidden a moment after the field loses the focus, so a click on a
+  // suggestion still lands. Not if the field has the focus again by then:
+  // what was typed since is being answered, and nothing would show it again.
+  input.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== input) box.hidden = true; }, 150));
   input.addEventListener("keydown", (e) => {
     if (box.hidden) return;
     if (e.key === "ArrowDown") { hi = (hi + 1) % rows.length; paint(); e.preventDefault(); }

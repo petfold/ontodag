@@ -50,6 +50,10 @@ the version numbers appear in commit history and docs.
   itself came from: Freedom, the node that served it, or the public
   gateway. `?gateway=` still says where stores are read. A page built
   with `--bundle-pyodide` loads its own copy, which its manifest names.
+- **Suggestions stay when the field is back in focus.** The page hid the
+  suggestions 150 ms after a field lost the focus, also when the person
+  was back in it and typing by then: after Add, a quick return to the
+  field showed nothing until another key was pressed.
 
 The pages behind `ontodag.gwei` and `ontodag.eth` get these with their
 next feed update.
