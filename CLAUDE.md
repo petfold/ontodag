@@ -836,8 +836,18 @@ retract`). Unchanged: swarmfs 0.14.0. The packs whose Swarm roots
 ## Open questions for Peter
 
 Questions 54 to 85 are loopmarket's, from its review of 2026-11-13
-(`../loopmarket/docs/plans/REVIEW_2026-11.md` §3 and §3b; 54 to 62 are
-decided, the rest open). The next free number is 86.
+(`../loopmarket/docs/plans/REVIEW_2026-11.md` §3 and §3b; 54 to 63 are
+decided, the rest being decided with Peter). The next free number is 86.
+
+From loopmarket's question 63 (decided 2026-12-03, both halves; nothing
+built yet): loopmarket bounds a thing's concepts at 512 characters in
+total, and the cost here is a piece of its own. One well-formed give
+slows every matching pass because constraints are compared pairwise, in
+two places: `_reduce_constraints` reading a graph-kind argument
+(`about(count(1) … count(400))`, 4.6 kB, 15 s) and `_prune_rectangle`
+filing an item under many parents (1600 catalogue words, 14 s). The
+shapes and their costs are in loopmarket's review under the question;
+how to bring the cost down is not designed.
 
 Question 52 (2026-11-12, ontodag-core's `docs/UPPER.md` §17): should the
 packs carry cross-connections between classes, and from where? The
