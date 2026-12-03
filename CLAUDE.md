@@ -839,9 +839,11 @@ Questions 54 to 85 are loopmarket's, from its review of 2026-11-13
 (`../loopmarket/docs/plans/REVIEW_2026-11.md` §3 and §3b; 54 to 63 are
 decided, the rest being decided with Peter). The next free number is 86.
 
-From loopmarket's question 63 (decided 2026-12-03, both halves; nothing
-built yet): loopmarket bounds a thing's concepts at 512 characters in
-total, and the cost here is a piece of its own. One well-formed give
+From loopmarket's question 63 (decided 2026-12-03, both halves;
+loopmarket's half built 2026-12-04, nothing here yet): loopmarket
+bounds a description at 512 characters in total (a thing's concepts,
+and an acceptance's categories, which it compares the same way), and
+the cost here is a piece of its own. One well-formed give
 slows every matching pass because constraints are compared pairwise, in
 two places: `_reduce_constraints` reading a graph-kind argument
 (`about(count(1) … count(400))`, 4.6 kB, 15 s) and `_prune_rectangle`
