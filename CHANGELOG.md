@@ -38,6 +38,19 @@ the version numbers appear in commit history and docs.
   is released. An older Freedom refuses them once and downloads from then
   on, as before.
 
+### Fixed
+
+- **No link names where the page loads its Python runtime from**
+  (loopmarket's review of 2026-11-13, BR-4; its question 62, decided by
+  Peter 2026-12-03 for both pages). The page took `?pyodide=URL` and
+  loaded Pyodide from there, and served from a web address it took the
+  runtime from `?gateway=URL` too: a link was enough to run its writer's
+  script in the page where a person opens a key file. The address is
+  fixed in `demo/freedom/runtime.js` and follows only where the page
+  itself came from: Freedom, the node that served it, or the public
+  gateway. `?gateway=` still says where stores are read. A page built
+  with `--bundle-pyodide` loads its own copy, which its manifest names.
+
 The pages behind `ontodag.gwei` and `ontodag.eth` get these with their
 next feed update.
 

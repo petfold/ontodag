@@ -7,10 +7,12 @@
 dist/ holds the page, wheels built from this checkout and from
 recordstore's beside it (the page needs `RecordStore.get_many`, newer than
 recordstore's last release), and packs.json, every pack's canonical text. Pyodide is not in it: the pages load Pyodide
-from its own folder on Swarm (app.js, PYODIDE), published once with
+from its own folder on Swarm (runtime.js, PYODIDE), published once with
 `--pyodide-only`, so a page publish never stamps Pyodide again.
 `--bundle-pyodide` puts a copy in dist/ instead, for a page that must
-stand alone. No CDN, no PyPI at run time either way.
+stand alone, and says so in wheels/manifest.json, which is how the page
+knows to load it: no link names where the runtime comes from. No CDN, no
+PyPI at run time either way.
 
 Publishing posts dist/ to a Bee node's /bzz as one collection, prints its
 reference (open it in Freedom as bzz://REF/, or through a node as
@@ -38,7 +40,8 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 PYODIDE = os.path.join(REPO, "demo", "pyodide", "node_modules", "pyodide")
 PYODIDE_FILES = ("pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm",
                  "python_stdlib.zip", "pyodide-lock.json")
-PAGE_FILES = ("index.html", "app.js", "swarm.js", "localfile.js", "pycall.js", "publish.js", "savehelp.js")
+PAGE_FILES = ("index.html", "app.js", "swarm.js", "localfile.js", "pycall.js", "publish.js", "savehelp.js",
+              "runtime.js")
 
 
 def wheel(project, out):
@@ -70,7 +73,7 @@ def assemble(dist, recordstore, extra=(), bundle_pyodide=False):
               wheel(REPO, os.path.join(dist, "wheels"))]
     wheels += [wheel(p, os.path.join(dist, "wheels")) for p in extra]
     with open(os.path.join(dist, "wheels", "manifest.json"), "w") as fh:
-        json.dump({"wheels": wheels}, fh, indent=1)
+        json.dump({"wheels": wheels, **({"pyodide": "bundled"} if bundle_pyodide else {})}, fh, indent=1)
     write_packs(os.path.join(dist, "packs.json"))
     fingerprint(dist)
     return wheels

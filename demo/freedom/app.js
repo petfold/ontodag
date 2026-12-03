@@ -8,6 +8,7 @@ import { ChunkReader, BlobStore, FreedomSwarm, HttpSwarm, StoredChunks, topicOf 
 import { LocalFile, download } from "./localfile.js";
 import { SaveHelp, flagJustTurnedOn, isBrave, saveAdvice } from "./savehelp.js";
 import { PythonCalls } from "./pycall.js";
+import { pyodideBase } from "./runtime.js";
 import { FreedomWriter, Key, NodeWriter, Stage, feedUpdate, uploadStaged } from "./publish.js";
 
 // The published packs, by the roots ontodag pins for them (tests/test_packs.py
@@ -70,21 +71,6 @@ const CONE_INDEXES = {
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-
-// Pyodide 0.27.7 is published once, as its own folder on Swarm, and every
-// page loads it from there: it is never stamped again with a page, and a
-// browser caches it under one address for every page and version. Until its
-// own folder is published, the copy inside the published ontodag page.
-// ?pyodide=URL names another (the checks serve a local copy).
-const PYODIDE = "e0f26cbbcf0985f518fc6ffcdcad9d6ff121b1a5bd10deea6be430e83be7926a/pyodide";
-
-function pyodideBase() {
-  const named = params.get("pyodide");
-  if (named) return new URL(named.endsWith("/") ? named : `${named}/`, location.href).href;
-  if (location.protocol === "bzz:") return `bzz://${PYODIDE}/`;
-  if (location.pathname.startsWith("/bzz/")) return `${location.origin}/bzz/${PYODIDE}/`;
-  return `${params.get("gateway") || "https://api.gateway.ethswarm.org"}/bzz/${PYODIDE}/`;
-}
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -1025,11 +1011,13 @@ async function setUpWriting() {
 }
 
 async function boot() {
-  const base = pyodideBase();
+  // The page's own manifest first: it says whether the build put the runtime
+  // beside the page. Where the runtime comes from is runtime.js's to say.
+  const manifest = await (await fetch("wheels/manifest.json")).json();
+  const base = pyodideBase(location, manifest.pyodide === "bundled");
   await loadScript(`${base}pyodide.js`);
   py = await loadPyodide({ indexURL: base });
   status("Installing ontodag…");
-  const manifest = await (await fetch("wheels/manifest.json")).json();
   await py.loadPackage(manifest.wheels.map((w) => new URL(`wheels/${w}`, location.href).href));
 
   const source = chooseSource();

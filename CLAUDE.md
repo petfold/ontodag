@@ -687,6 +687,13 @@ Each line points to its record.
   ontodag-core's `sources/` came too, but without the folders it links
   to (wordnet, sumo, yago and six more), so core v15 still cannot be
   built here.
+- No link names where the pages load Pyodide from (loopmarket's question
+  62, decided by Peter 2026-12-03 for both pages and built):
+  `demo/freedom/runtime.js` fixes the address, by where the page itself
+  came from, and loopmarket's page uses the same file. `?pyodide=` is
+  gone and `?gateway=` says only where stores are read. Not yet behind
+  the names: the published pages take both until their next feed update,
+  which is Peter's word.
 - Two defects of the page, found 2026-11-26: `demo/freedom/app.js`
   reads `packs.json` and `wheels/manifest.json` without checking the
   status, so a gateway's 500 becomes a JSON traceback (not fixed); and
@@ -828,9 +835,9 @@ retract`). Unchanged: swarmfs 0.14.0. The packs whose Swarm roots
 
 ## Open questions for Peter
 
-Questions 54 to 62 are loopmarket's, from its review of 2026-11-13
-(`../loopmarket/docs/plans/REVIEW_2026-11.md` §3, all open). The next
-free number is 63.
+Questions 54 to 85 are loopmarket's, from its review of 2026-11-13
+(`../loopmarket/docs/plans/REVIEW_2026-11.md` §3 and §3b; 54 to 62 are
+decided, the rest open). The next free number is 86.
 
 Question 52 (2026-11-12, ontodag-core's `docs/UPPER.md` §17): should the
 packs carry cross-connections between classes, and from where? The

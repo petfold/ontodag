@@ -769,7 +769,17 @@ Freedom showed (Python 3.12.7 running in 3.6 s from
 shared folder:
 - in Freedom, at `bzz://PYODIDE/`;
 - served by a node, at its own `/bzz/PYODIDE/`;
-- otherwise, through the gateway.
+- otherwise, through the public gateway.
+
+No link names that address (2026-12-03; loopmarket's review of
+2026-11-13, its question 62, decided by Peter for both pages). The pages
+took `?pyodide=URL`, and from a web address `?gateway=URL` named the
+runtime's site as well, so a link was enough to run its writer's script
+in the page where a person opens a key file. The address is now
+`runtime.js`'s, read from where the page itself came, for both pages;
+`?gateway=` says only where stores are read. A page built with
+`--bundle-pyodide` loads its own copy because its manifest says so. The
+checks answer the pinned address from the npm copy (`check.py`).
 
 A page publish is then its own files and wheels, about 0.5 MB, and a
 browser caches Pyodide once for both pages and every version.

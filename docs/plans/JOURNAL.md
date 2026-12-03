@@ -3617,3 +3617,27 @@ with a lost version in it, so the Fileverse list's batch was written
 by hand (2026-11-27). Two things swarm-keep should learn from this:
 repair a tree file by file, and check a large tree in less than the
 nine minutes the node's stewardship call takes.
+
+## 2026-12-03: no link names the page's runtime
+
+loopmarket's question 62 (its review of 2026-11-13, BR-4), decided by
+Peter for both pages: drop `?pyodide=`. Run before it was put, against
+loopmarket's page in Chromium with a second local server as another
+site: `?pyodide=http://other/` had the page ask that site for
+`pyodide.js` and run it as its own script, and so did
+`?gateway=http://other` on a page served from a web address, which the
+review had not seen. The runtime is a script in the page where a person
+opens a key file.
+
+Built here as `demo/freedom/runtime.js`, which loopmarket's build copies
+in as it does `swarm.js`: the pinned folder, asked of Freedom, of the
+node that served the page, or of the public gateway, and nothing from
+the link. `--bundle-pyodide` had relied on the link too (a bundled page
+was opened with `?pyodide=pyodide/`); the build now says so in
+`wheels/manifest.json`, which the page reads first. `check.py` no longer
+tells the page where Pyodide is: it answers the pinned address from the
+npm copy, so the page under check is `dist/` unchanged. Two tests, both
+failing on the code before: the address under node, and the page itself
+in Chromium (it skips without playwright, which `../.venv` does not
+have; it was run from loopmarket's chain-test venv). The published
+pages are unchanged until their next feed update.

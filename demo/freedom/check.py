@@ -102,17 +102,29 @@ def standin(calls, method, params):
 
 
 class _Quiet(http.server.SimpleHTTPRequestHandler):
-    """dist/, with /pyodide/ answered from demo/pyodide's npm copy: the page
-    is told ?pyodide=/pyodide/ instead of fetching the shared folder."""
+    """dist/, as it will be published."""
 
     def log_message(self, *args):
         pass
 
-    def translate_path(self, path):
-        clean = path.split("?", 1)[0]
-        if clean.startswith("/pyodide/"):
-            return os.path.join(PYODIDE_DIR, clean[len("/pyodide/"):])
-        return super().translate_path(path)
+
+#: The pinned runtime, whichever host the page asks for it (runtime.js).
+PINNED = re.compile(r"/bzz/[0-9a-f]{64}/pyodide/([^/?#]+)$")
+_TYPES = {".js": "text/javascript", ".wasm": "application/wasm", ".json": "application/json",
+          ".zip": "application/zip"}
+
+
+async def local_pyodide(route):
+    """A page served here asks the public gateway for the shared Pyodide
+    folder; answer from demo/pyodide's npm copy instead. The stand-in is
+    the network's, as for Freedom's provider: the page under check is
+    dist/ unchanged, and no link tells it where its runtime is."""
+    path = os.path.join(PYODIDE_DIR, PINNED.search(route.request.url).group(1))
+    if not os.path.isfile(path):
+        return await route.fulfill(status=404, headers={"Access-Control-Allow-Origin": "*"})
+    await route.fulfill(path=path, headers={"Access-Control-Allow-Origin": "*",
+                                            "Content-Type": _TYPES.get(os.path.splitext(path)[1],
+                                                                       "application/octet-stream")})
 
 
 def serve(directory):
@@ -162,8 +174,10 @@ async def check_page(url, root, queries, freedom, gateway=None, index=None, mode
             await page.add_init_script(FREEDOM_STANDIN)
         started = time.time()
         local = url.startswith("http://127.0.0.1")
+        if local:
+            await page.route(PINNED, local_pyodide)
         await page.goto(f"{url}?root={root}" + (f"&gateway={gateway}" if gateway else "")
-                        + (f"&index={index}" if index else "") + ("&pyodide=/pyodide/" if local else "")
+                        + (f"&index={index}" if index else "")
                         + (f"&bridge={mode}" if mode else "")
                         + (f"&node={API}" if publish and local else ""))
         ok = await page.evaluate("window.ontodagPage.ready")
